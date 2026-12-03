@@ -14,7 +14,7 @@ USER root
 
 ARG GF_GID="0" \
   NAME="sorba-dashboard-ui" \
-  VERSION="13.0.2-1"
+  VERSION="10.4.19-1"
 
 ENV GF_PATHS_PLUGINS="/var/lib/grafana/plugins" \
   GF_APP_MODE="production" \
@@ -75,12 +75,12 @@ RUN if [ ! -z "${GF_INSTALL_PLUGINS}" ]; then \
   done \
 fi
 
-COPY 13.0.2/grafana-13.0.2/conf/custom.ini ${GF_PATHS_CONFIG}
-COPY 13.0.2/grafana-13.0.2/public/build/ ${GF_PATHS_HOME}/public/build/
-COPY 13.0.2/grafana-13.0.2/public/dashboards/ ${GF_PATHS_HOME}/public/dashboards/
-COPY 13.0.2/grafana-13.0.2/public/views/ ${GF_PATHS_HOME}/public/views/
-COPY 13.0.2/grafana-13.0.2/public/img/ ${GF_PATHS_HOME}/public/img/
-COPY 13.0.2/grafana-13.0.2/public/vendor/ ${GF_PATHS_HOME}/public/vendor/
+COPY 10.4.19/grafana-10.4.19/conf/custom.ini ${GF_PATHS_CONFIG}
+COPY 10.4.19/grafana-10.4.19/public/build/ ${GF_PATHS_HOME}/public/build/
+COPY 10.4.19/grafana-10.4.19/public/dashboards/ ${GF_PATHS_HOME}/public/dashboards/
+COPY 10.4.19/grafana-10.4.19/public/views/ ${GF_PATHS_HOME}/public/views/
+COPY 10.4.19/grafana-10.4.19/public/img/ ${GF_PATHS_HOME}/public/img/
+COPY 10.4.19/grafana-10.4.19/public/vendor/ ${GF_PATHS_HOME}/public/vendor/
 
 COPY docker/provisioning/ ${GF_PATHS_PROVISIONING}/
 # COPY docker/cloud-dashboards/ ${GF_PATHS_HOME}/dashboards/
