@@ -1,4 +1,4 @@
-ARG GRAFANA_VERSION="13.0.2"
+ARG GRAFANA_VERSION="10.4.19"
 
 # Builds the Sorba plugins (ae3e-plotly-panel, sorba-video-panel) from source; grafana-cli's catalog install would fetch the unrelated upstream ae3e-plotly-panel instead.
 FROM node:24-bookworm AS plugins
@@ -14,7 +14,7 @@ USER root
 
 ARG GF_GID="0" \
   NAME="sorba-dashboard-ui" \
-  VERSION="10.4.19-1"
+  VERSION="10.4.19-2"
 
 ENV GF_PATHS_PLUGINS="/var/lib/grafana/plugins" \
   GF_APP_MODE="production" \
