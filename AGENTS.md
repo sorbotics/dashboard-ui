@@ -7,7 +7,7 @@ Source is not built here — both Grafana versions are vendored as pre-built tre
 
 | Stream | Source dir | Version file | Build script |
 | --- | --- | --- | --- |
-| 8.4.3 (legacy) | `8.4.3/` (only `conf/` + prebuilt `public/build/`) | `version.txt` | `deb_build.sh`, `rpm_build.sh` |
+| 8.4.3 (legacy) | `8.4.3/` (only `conf/` + prebuilt `public/build/`) | `version_8.txt` | `deb_build_8.sh`, `rpm_build.sh` |
 | 13.0.2 (current) | `13.0.2/grafana-13.0.2/` (full upstream source) | `version_13.txt` | `deb_build_13.sh` |
 | 10.4.19 (transit, branch `10.4`) | `10.4.19/grafana-10.4.19/` (full upstream source + Sorba UI) | `version_10.txt` | `deb_build_10.sh`, `rpm_build_10.sh` |
 
@@ -79,7 +79,7 @@ chmod +x rpm_build.sh && ./rpm_build.sh
 - `8.4.3/conf/provisioning/datasources/influx_data.yaml` — provisioned datasource for the 8.4.3 deb (`influx_data`, default, db `sorba_sde`, `http://localhost:8086`).
 - `8.4.3/conf/grafana.ini` — the `grafana.ini` baked into the deb and the docker image (`app_mode = development`, MySQL at `127.0.0.1:3306`, `root_url` at subpath `/dashboard/`, `serve_from_sub_path = true`).
 - `13.0.2/grafana-13.0.2/conf/custom.ini` — overrides used for the 13.0.2 deb (none in `8.4.3/`).
-- `version.txt`, `version_13.txt` — package version strings, read by build scripts and the GitHub docker job.
+- `version_8.txt`, `version_10.txt`, `version_13.txt` — per-stream package versions, read by the build scripts. `version.txt` is the branch's published version, read by the GitLab templates (repo pre-checks, docker image tag and `VERSION` build-arg) and GitHub's `build.yml`; on branch `10.4` it must equal `version_10.txt`. `build-deb.yml` reads `version_13.txt`, since `deb_build.sh` builds 13.0.2.
 
 ## Gotchas
 

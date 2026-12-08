@@ -20,10 +20,11 @@ include:
 # the 13.0.2 one deb_build.sh makes. The template's Dockerfile.builder.deb
 # needs /set_arch.sh and /deb_build.sh in $DEBIAN_DEB_IMAGE, which this
 # project's image lacks, so these jobs build with docker/deb_10.Dockerfile.
-# The template's version.txt pre-check is skipped (version.txt is 13.0.2);
-# .deb_template still refuses to overwrite an existing file in the repo.
+# On this branch version.txt holds the 10.4 version, which the template's
+# pre-checks and the docker image tag read.
 .sorba_deb_10_buildkit:
   before_script:
+    - !reference [.repo_template, check]
     - cp docker/deb_10.Dockerfile ./Dockerfile.package
     - mkdir -p ~/.docker
     - echo "{\"auths\":{\"${ACR_REGISTRY_NAME}.azurecr.io\":{\"auth\":\"$(echo -n ${ACR_TOKEN_NAME}:${ACR_TOKEN} | base64 | tr -d '\n')\"}}}" > ~/.docker/config.json
@@ -55,18 +56,7 @@ debian_deb_build_testing_arm64:
 rhel_rpm_build_testing:
   image: "${ACR_REGISTRY_NAME}.azurecr.io/sorbotics/devops/ci-cd/ubi:node26"
   before_script:
-    - |
-      VERSION=$(cat "$CI_PROJECT_DIR/version_10.txt")
-      export VERSION
-      if [[ ${RPM_TARGET_FOLDER} ]]; then
-        RPM_REMOTE_FOLDER="${RPM_REPO_PACKAGES_FOLDER}/${RPM_TARGET_FOLDER}"
-        REPO_SSH_HOST="-o StrictHostKeyChecking=no $RPM_REPO_USER@$RPM_REPO_IP"
-        echo "Checking if package ${PACKAGE_NAME} v${VERSION} exists in ${RPM_REMOTE_FOLDER}"
-        if ssh -q $REPO_SSH_HOST "test -e ${RPM_REMOTE_FOLDER}/${PACKAGE_NAME}*${VERSION}*.rpm"; then
-          echo "Error: Package ${PACKAGE_NAME} version v${VERSION} already exists in repository"
-          exit 1
-        fi
-      fi
+    - !reference [.rhel_repo_template, check]
     - command -v yarn >/dev/null 2>&1 || npm install -g yarn
     - chmod +x ./rpm_build_10.sh
     - ./rpm_build_10.sh

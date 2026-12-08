@@ -15,8 +15,8 @@ fi
 cp -r "$CI_PROJECT_DIR/package/RPMBUILD/." "$SOURCE_RPM_DIR/"
 cp -r "${CI_PROJECT_DIR}/${GRAFANA_VERSION}/." "${CI_PROJECT_DIR}/package/files/usr/share/grafana/"
 
-if [ -f "${CI_PROJECT_DIR}/version.txt" ]; then
-  FULL_VERSION=$(cat "${CI_PROJECT_DIR}/version.txt")
+if [ -f "${CI_PROJECT_DIR}/version_8.txt" ]; then
+  FULL_VERSION=$(cat "${CI_PROJECT_DIR}/version_8.txt")
 fi
 
 VERSION=$(echo "$FULL_VERSION" | cut -d'-' -f1)

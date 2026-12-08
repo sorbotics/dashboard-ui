@@ -116,8 +116,8 @@ chmod 755 "${SOURCE_DEB_DIR}/usr/sbin/grafana-server"
 cp -r "${CI_PROJECT_DIR}/plugins/." "${SOURCE_PLUGINS_DIR}/"
 chmod +x "$SOURCE_PLUGINS_DIR/build-plugins.sh" && "$SOURCE_PLUGINS_DIR/build-plugins.sh"
 
-if [ -f "${CI_PROJECT_DIR}/version.txt" ]; then
-  VERSION=$(cat "${CI_PROJECT_DIR}/version.txt")
+if [ -f "${CI_PROJECT_DIR}/version_8.txt" ]; then
+  VERSION=$(cat "${CI_PROJECT_DIR}/version_8.txt")
 else
   VERSION="$GRAFANA_VERSION"
 fi
