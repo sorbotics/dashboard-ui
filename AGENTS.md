@@ -15,7 +15,7 @@ The 10.4 stream is the intermediate step of the 8.4.3 → 10.4 → 13 upgrade pa
 It carries the same Sorba frontend customizations as 13.0.2 (branding/login, `kiosk=full`, signup removed, `home.json`, `public/img` logos, `public/vendor/flot`, `custom.ini`), adapted to the 10.4 source. Frontend build: `cd 10.4.19/grafana-10.4.19 && yarn install --immutable && NODE_OPTIONS=--max-old-space-size=16384 yarn build` (Node 20), then `./deb_build_10.sh` with Node ≥22 on `PATH` (`plugins/ae3e-plotly-panel` requires it; `build-plugins.sh` does not fail the build when a plugin fails, it just leaves the plugin dir empty).
 
 `8.4.3/public/build/` is a pre-built webpack bundle (714+ chunked JS files in `8.4.3/public/build/`). Do not edit it directly; rebuild via the upstream Grafana 8.4.3 toolchain if needed.
-`13.0.2/grafana-13.0.2/` already has `node_modules/` populated. It also ships its own upstream `AGENTS.md` and `CLAUDE.md` — read those for upstream Grafana guidance, but those files do not describe the Sorba-specific packaging in this repo.
+`13.0.2/grafana-13.0.2/` does not ship `node_modules/` or the Yarn binary (`.yarn/` is gitignored): rebuilding its frontend needs Node 24 (`.nvmrc`), `corepack enable && yarn install --immutable`, then `NODE_OPTIONS=--max-old-space-size=16384 yarn build`. It also ships its own upstream `AGENTS.md` and `CLAUDE.md` — read those for upstream Grafana guidance, but those files do not describe the Sorba-specific packaging in this repo.
 
 ## Build commands
 
@@ -86,7 +86,7 @@ chmod +x rpm_build.sh && ./rpm_build.sh
 - Do not bump `Version:` in `package/DEBIAN/control` by hand — it is overwritten from the version files.
 - `8.4.3/` does not contain the Go backend (`bin/grafana-server` is a symlink/copy provided in `package/files/usr/sbin/`); the 8.4.3 deb relies on `package/files/` to provide the binary, while the 13.0.2 deb copies it from `13.0.2/grafana-13.0.2/bin/grafana`.
 - The 8.4.3 build uses `chmod -R 755` on the staging dir; preserves permissions through `dpkg-deb -b`.
-- `13.0.2/grafana-13.0.2/` and `13.0.2/grafana-13.0.2/node_modules/` are gitignored (see `.gitignore`) — these are populated per environment.
+- `13.0.2/grafana-13.0.2/` is tracked in git, including the compiled `public/build/`: a frontend source change there needs a rebuild and a commit of `public/build/`. Its `node_modules/` and `.yarn/` are gitignored and populated per environment.
 - **`kiosk=full` fix**: Grafana 13 dropped support for `kiosk=full` (only `kiosk=1`/`kiosk=true` work). The fix is applied in two places:
   1. `13.0.2/grafana-13.0.2/public/app/core/navigation/kiosk.ts` — add `case 'full':` to the switch.
   2. `13.0.2/grafana-13.0.2/public/build/2271*.js` (and `-react19*` variants) — patch the minified JS: replace `case"1":case!0:return` with `case"1":case!0:case"full":return`. Re-patch after any `yarn build` of Grafana frontend.
