@@ -163,6 +163,19 @@ export const getLoginStyles = (theme: GrafanaTheme2) => {
           color: '#aaacb3 !important',
           fontSize: '13px !important',
         },
+        // Grafana paints autofilled inputs with an inset box-shadow in the (dark) theme input colour,
+        // which `background` cannot override.
+        '&:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:active': {
+          boxShadow: '0 0 0 100px #fff inset !important',
+          WebkitTextFillColor: '#333752 !important',
+          caretColor: '#333752',
+          borderColor: '#e6e6e7 !important',
+        },
+        '&:-webkit-autofill:focus': {
+          boxShadow: '0 0 0 0.5px #487cff inset, 0 0 0 100px #fff inset !important',
+          WebkitTextFillColor: '#333752 !important',
+          borderColor: '#487cff !important',
+        },
       },
       label: {
         color: '#676a71 !important',
