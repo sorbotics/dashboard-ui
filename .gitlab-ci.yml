@@ -49,3 +49,24 @@ debian_deb_build_testing_arm64:
   extends:
     - .debian_deb_template_buildkit
     - .sorba_deb_10_buildkit
+
+# Same for the RPM: the template runs rpm_build.sh (8.4.3) in $RHEL_RPM_IMAGE.
+# rpm_build_10.sh builds plugins/ae3e-plotly-panel, which needs Node >= 22 and yarn.
+rhel_rpm_build_testing:
+  image: "${ACR_REGISTRY_NAME}.azurecr.io/sorbotics/devops/ci-cd/ubi:node26"
+  before_script:
+    - |
+      VERSION=$(cat "$CI_PROJECT_DIR/version_10.txt")
+      export VERSION
+      if [[ ${RPM_TARGET_FOLDER} ]]; then
+        RPM_REMOTE_FOLDER="${RPM_REPO_PACKAGES_FOLDER}/${RPM_TARGET_FOLDER}"
+        REPO_SSH_HOST="-o StrictHostKeyChecking=no $RPM_REPO_USER@$RPM_REPO_IP"
+        echo "Checking if package ${PACKAGE_NAME} v${VERSION} exists in ${RPM_REMOTE_FOLDER}"
+        if ssh -q $REPO_SSH_HOST "test -e ${RPM_REMOTE_FOLDER}/${PACKAGE_NAME}*${VERSION}*.rpm"; then
+          echo "Error: Package ${PACKAGE_NAME} version v${VERSION} already exists in repository"
+          exit 1
+        fi
+      fi
+    - command -v yarn >/dev/null 2>&1 || npm install -g yarn
+    - chmod +x ./rpm_build_10.sh
+    - ./rpm_build_10.sh
