@@ -15,3 +15,37 @@ include:
   - project: 'sorbotics/devops/ci-cd'
     ref: main
     file: '/templates/docker_image_deploy.gitlab-ci.yml'
+
+# The testing branch ships the 10.4.19 transit package (deb_build_10.sh), not
+# the 13.0.2 one deb_build.sh makes. The template's Dockerfile.builder.deb
+# needs /set_arch.sh and /deb_build.sh in $DEBIAN_DEB_IMAGE, which this
+# project's image lacks, so these jobs build with docker/deb_10.Dockerfile.
+# The template's version.txt pre-check is skipped (version.txt is 13.0.2);
+# .deb_template still refuses to overwrite an existing file in the repo.
+.sorba_deb_10_buildkit:
+  before_script:
+    - cp docker/deb_10.Dockerfile ./Dockerfile.package
+    - mkdir -p ~/.docker
+    - echo "{\"auths\":{\"${ACR_REGISTRY_NAME}.azurecr.io\":{\"auth\":\"$(echo -n ${ACR_TOKEN_NAME}:${ACR_TOKEN} | base64 | tr -d '\n')\"}}}" > ~/.docker/config.json
+    - |
+      PACKAGER_IMAGE="${ACR_REGISTRY_NAME}.azurecr.io/sorbotics/devops/ci-cd/node:26"
+      echo "Using $PACKAGER_IMAGE"
+      buildctl-daemonless.sh build \
+        --frontend dockerfile.v0 \
+        --local context=. \
+        --local dockerfile=. \
+        --opt filename=Dockerfile.package \
+        --opt platform="$PLATFORM" \
+        --opt build-arg:PACKAGER_IMAGE="$PACKAGER_IMAGE" \
+        --opt build-arg:PACKAGE_ARCH="$PACKAGE_ARCH" \
+        --output "type=local,dest=."
+
+debian_deb_build_testing_amd64:
+  extends:
+    - .debian_deb_template_buildkit
+    - .sorba_deb_10_buildkit
+
+debian_deb_build_testing_arm64:
+  extends:
+    - .debian_deb_template_buildkit
+    - .sorba_deb_10_buildkit

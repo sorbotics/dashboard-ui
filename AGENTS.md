@@ -11,7 +11,7 @@ Source is not built here — both Grafana versions are vendored as pre-built tre
 | 13.0.2 (current) | `13.0.2/grafana-13.0.2/` (full upstream source) | `version_13.txt` | `deb_build_13.sh` |
 | 10.4.19 (transit, branch `10.4`) | `10.4.19/grafana-10.4.19/` (full upstream source + Sorba UI) | `version_10.txt` | `deb_build_10.sh` |
 
-The 10.4 stream is the intermediate step of the 8.4.3 → 10.4 → 13 upgrade path: 10.4 is the last Grafana that adds the legacy `playlist.uid` schema and converts legacy alerts, both required before 13 can start on an 8.4.3 database. Never publish its `.deb` to a repo or tag it `v*`.
+The 10.4 stream is the intermediate step of the 8.4.3 → 10.4 → 13 upgrade path: 10.4 is the last Grafana that adds the legacy `playlist.uid` schema and converts legacy alerts, both required before 13 can start on an 8.4.3 database. It is published only to the GitLab `testing` branch's apt folder (built by the `.gitlab-ci.yml` overrides); never to production and never tag it `v*`.
 It carries the same Sorba frontend customizations as 13.0.2 (branding/login, `kiosk=full`, signup removed, `home.json`, `public/img` logos, `public/vendor/flot`, `custom.ini`), adapted to the 10.4 source. Frontend build: `cd 10.4.19/grafana-10.4.19 && yarn install --immutable && NODE_OPTIONS=--max-old-space-size=16384 yarn build` (Node 20), then `./deb_build_10.sh` with Node ≥22 on `PATH` (`plugins/ae3e-plotly-panel` requires it; `build-plugins.sh` does not fail the build when a plugin fails, it just leaves the plugin dir empty).
 
 `8.4.3/public/build/` is a pre-built webpack bundle (714+ chunked JS files in `8.4.3/public/build/`). Do not edit it directly; rebuild via the upstream Grafana 8.4.3 toolchain if needed.
@@ -54,7 +54,7 @@ chmod +x rpm_build.sh && ./rpm_build.sh
   - Triggered on tag push `v*` and `workflow_dispatch` (with `push_images` input to force-push docker).
   - ACR registry is read from `secrets.ACR_REGISTRY_NAME` / `secrets.ACR_TOKEN` / `secrets.ACR_TOKEN_NAME`.
   - The workflow's `build-deb` job uses the 8.4.3 `deb_build.sh` only; there is no CI path for `deb_build_13.sh` yet.
-- **GitLab CI** (`.gitlab-ci.yml`): only `include`s — no jobs defined locally. It pulls templates from `sorbotics/devops/ci-cd` for debian/rpm/docker build + deploy. Actual `CI_PROJECT_DIR` and `HOME` are set by the included templates, not here.
+- **GitLab CI** (`.gitlab-ci.yml`): pulls templates from `sorbotics/devops/ci-cd` (read-only for us) for debian/rpm/docker build + deploy. On branch `10.4`, which is pushed to GitLab `testing`, it overrides `debian_deb_build_testing_{amd64,arm64}` to build `deb_build_10.sh` with `docker/deb_10.Dockerfile` on `ci-cd/node:26`, because the template's `Dockerfile.builder.deb` needs `/set_arch.sh` + `/deb_build.sh`, which `$DEBIAN_DEB_IMAGE` lacks. Actual `CI_PROJECT_DIR` and `HOME` are set by the included templates, not here.
 
 ## Install / runtime behavior (where to look first)
 
