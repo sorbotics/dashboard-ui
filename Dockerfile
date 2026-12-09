@@ -14,7 +14,7 @@ USER root
 
 ARG GF_GID="0" \
   NAME="sorba-dashboard-ui" \
-  VERSION="10.4.19-3"
+  VERSION="10.4.19-4"
 
 ENV GF_PATHS_PLUGINS="/var/lib/grafana/plugins" \
   GF_APP_MODE="production" \
@@ -76,6 +76,7 @@ RUN if [ ! -z "${GF_INSTALL_PLUGINS}" ]; then \
 fi
 
 COPY 10.4.19/grafana-10.4.19/conf/custom.ini ${GF_PATHS_CONFIG}
+COPY 10.4.19/grafana-10.4.19/conf/defaults.ini ${GF_PATHS_HOME}/conf/defaults.ini
 COPY 10.4.19/grafana-10.4.19/public/build/ ${GF_PATHS_HOME}/public/build/
 COPY 10.4.19/grafana-10.4.19/public/dashboards/ ${GF_PATHS_HOME}/public/dashboards/
 COPY 10.4.19/grafana-10.4.19/public/views/ ${GF_PATHS_HOME}/public/views/

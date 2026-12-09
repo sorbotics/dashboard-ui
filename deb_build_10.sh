@@ -93,6 +93,7 @@ resolve_download_metadata() {
 
 for f in "${CI_PROJECT_DIR}/package/DEBIAN/control" \
          "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/custom.ini" \
+         "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/defaults.ini" \
          "${CI_PROJECT_DIR}/version_10.txt"; do
   if [ ! -f "$f" ]; then
     echo "Missing $f" >&2
@@ -165,6 +166,9 @@ done
 
 # custom.ini is required; without it postinst falls back to upstream defaults.ini.
 cp "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/custom.ini" "${GRAFANA_HOME}/conf/custom.ini"
+# The repo's defaults.ini is upstream 10.4.19 plus Sorba toggles; it replaces the
+# tarball's copy because postinst never overwrites an existing grafana.ini.
+cp "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/defaults.ini" "${GRAFANA_HOME}/conf/defaults.ini"
 
 if [ -f "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/provisioning/datasources/influx_data.yaml" ]; then
   mkdir -p "${GRAFANA_HOME}/conf/provisioning/datasources"
@@ -192,7 +196,7 @@ else
 fi
 
 chmod -R 755 "$SOURCE_DEB_DIR"
-chmod 644 "${GRAFANA_HOME}/conf/custom.ini"
+chmod 644 "${GRAFANA_HOME}/conf/custom.ini" "${GRAFANA_HOME}/conf/defaults.ini"
 
 # Cross-arch builds can't execute the target binary, so the check only runs on native builds.
 if "${GRAFANA_HOME}/bin/grafana" --version >/dev/null 2>&1; then
