@@ -189,6 +189,7 @@ export class AppChromeService {
         break;
       case '1':
       case true:
+      case 'full':
         this.update({ kioskMode: KioskMode.Full });
     }
   }
