@@ -91,6 +91,7 @@ chmod +x rpm_build.sh && ./rpm_build.sh
 - **`kiosk=full` fix**: Grafana 13 dropped support for `kiosk=full` (only `kiosk=1`/`kiosk=true` work). The fix is applied in two places:
   1. `13.0.2/grafana-13.0.2/public/app/core/navigation/kiosk.ts` — add `case 'full':` to the switch.
   2. `13.0.2/grafana-13.0.2/public/build/2271*.js` (and `-react19*` variants) — patch the minified JS: replace `case"1":case!0:return` with `case"1":case!0:case"full":return`. Re-patch after any `yarn build` of Grafana frontend.
+  - 10.4.19 parses `kiosk` in two places, and both need `'full'`: `public/app/core/navigation/kiosk.ts` (`getKioskMode`, which hides the dashboard toolbar) and `public/app/core/components/AppChrome/AppChromeService.tsx` (`setKioskModeFromUrl`, which hides the top nav header; without it, ml-ui's embeds show Grafana's header). In `public/build/`, the matching chunks are `DashboardPageProxy.*.js` and `5017.*.js`: in `5017.*.js` replace `case"1":case!0:this.update({kioskMode:` with `case"1":case!0:case"full":this.update({kioskMode:`. A `yarn build` from the patched source already includes the fix, but the chunk names change.
 - License obligations: this is a modified Grafana (AGPLv3) — the README already links to the corresponding source on GitHub; do not remove that link.
 
 ## Pending cleanup
