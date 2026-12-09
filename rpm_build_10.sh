@@ -69,6 +69,7 @@ verify_sha256() {
 
 for f in "${CI_PROJECT_DIR}/package/RPMBUILD/SPECS/sorba-dashboard-ui.spec" \
          "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/custom.ini" \
+         "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/defaults.ini" \
          "${CI_PROJECT_DIR}/version_10.txt"; do
   if [ ! -f "$f" ]; then
     echo "Missing $f" >&2
@@ -142,6 +143,9 @@ done
 
 # custom.ini is required; without it the postinstall falls back to upstream defaults.ini.
 cp "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/custom.ini" "${GRAFANA_HOME}/conf/custom.ini"
+# The repo's defaults.ini is upstream 10.4.19 plus Sorba toggles; it replaces the
+# tarball's copy because postinst never overwrites an existing grafana.ini.
+cp "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/defaults.ini" "${GRAFANA_HOME}/conf/defaults.ini"
 
 if [ -f "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/provisioning/datasources/influx_data.yaml" ]; then
   mkdir -p "${GRAFANA_HOME}/conf/provisioning/datasources"
@@ -167,7 +171,7 @@ VERSION=$(echo "$FULL_VERSION" | cut -d'-' -f1)
 RELEASE=$(echo "$FULL_VERSION" | cut -d'-' -f2)
 
 chmod -R 755 "$SOURCE_FILES_DIR"
-chmod 644 "${GRAFANA_HOME}/conf/custom.ini"
+chmod 644 "${GRAFANA_HOME}/conf/custom.ini" "${GRAFANA_HOME}/conf/defaults.ini"
 echo "$FULL_VERSION" > "${GRAFANA_HOME}/VERSION"
 
 # Non-amd64 hosts can't execute the amd64 binary, so the check only runs where it can.
