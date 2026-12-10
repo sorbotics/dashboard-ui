@@ -83,9 +83,10 @@ chmod +x rpm_build.sh && ./rpm_build.sh
 - `8.4.3/` does not contain the Go backend (`bin/grafana-server` is a symlink/copy provided in `package/files/usr/sbin/`); the 8.4.3 deb relies on `package/files/` to provide the binary, while the 13.0.2 deb copies it from `13.0.2/grafana-13.0.2/bin/grafana`.
 - The 8.4.3 build uses `chmod -R 755` on the staging dir; preserves permissions through `dpkg-deb -b`.
 - `13.0.2/grafana-13.0.2/` and `13.0.2/grafana-13.0.2/node_modules/` are gitignored (see `.gitignore`) — these are populated per environment.
-- **`kiosk=full` fix**: Grafana 13 dropped support for `kiosk=full` (only `kiosk=1`/`kiosk=true` work). The fix is applied in two places:
-  1. `13.0.2/grafana-13.0.2/public/app/core/navigation/kiosk.ts` — add `case 'full':` to the switch.
-  2. `13.0.2/grafana-13.0.2/public/build/2271*.js` (and `-react19*` variants) — patch the minified JS: replace `case"1":case!0:return` with `case"1":case!0:case"full":return`. Re-patch after any `yarn build` of Grafana frontend.
+- **`kiosk=full` fix**: Grafana 13 dropped support for `kiosk=full` (only `kiosk=1`/`kiosk=true` work). `kiosk` is parsed in two places, and both need `'full'`:
+  1. `13.0.2/grafana-13.0.2/public/app/core/navigation/kiosk.ts` (`getKioskMode`, which hides the dashboard toolbar) — add `case 'full':` to the switch. Compiled in `public/build/2271*.js` (and `-react19*` variants): replace `case"1":case!0:return` with `case"1":case!0:case"full":return`.
+  2. `13.0.2/grafana-13.0.2/public/app/core/components/AppChrome/AppChromeService.tsx` (`setKioskModeFromUrl`, which hides the top nav header; without it, ml-ui's embeds show Grafana's header) — add `case 'full':`. Compiled in `public/build/7457*.js` (and `-react19*` variants): replace `case"1":case!0:ne=` with `case"1":case!0:case"full":ne=`.
+  A `yarn build` from the patched source already includes both fixes, but the chunk names change. `DashboardScenePage.tsx` has a third check (`isKioskMode`), which only shows Grafana's branding footer in kiosk mode; it is left without `'full'` on purpose.
 - License obligations: this is a modified Grafana (AGPLv3) — the README already links to the corresponding source on GitHub; do not remove that link.
 
 ## Pending cleanup

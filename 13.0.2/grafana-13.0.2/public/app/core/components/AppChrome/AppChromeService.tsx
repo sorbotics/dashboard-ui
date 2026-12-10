@@ -183,6 +183,7 @@ export class AppChromeService {
     switch (kiosk) {
       case '1':
       case true:
+      case 'full':
         newKioskMode = KioskMode.Full;
     }
 
