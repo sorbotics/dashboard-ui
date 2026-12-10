@@ -187,9 +187,13 @@ export class AppChromeService {
       case 'tv':
         this.update({ kioskMode: KioskMode.TV });
         break;
+      // Sorba: ml-ui embeds use kiosk=full. As in 8.4.3, hide only Grafana's own chrome; KioskMode.Full
+      // would also hide the dashboard toolbar (DashNav renders into NavToolbar) and the variables.
+      case 'full':
+        this.update({ searchBarHidden: true, megaMenuOpen: false, megaMenuDocked: false });
+        break;
       case '1':
       case true:
-      case 'full':
         this.update({ kioskMode: KioskMode.Full });
     }
   }
