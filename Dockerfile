@@ -14,7 +14,7 @@ USER root
 
 ARG GF_GID="0" \
   NAME="sorba-dashboard-ui" \
-  VERSION="10.4.19-5"
+  VERSION="10.4.19-6"
 
 ENV GF_PATHS_PLUGINS="/var/lib/grafana/plugins" \
   GF_APP_MODE="production" \
