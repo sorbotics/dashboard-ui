@@ -12,6 +12,7 @@ Summary: SORBA Dashboard UI based on Grafana
 License: AGPLv3
 URL: https://github.com/sorbotics/dashboard-ui
 Source0: files.tar.gz
+Requires: openssl
 
 %description
 SORBA Dashboard. Customized grafana package.

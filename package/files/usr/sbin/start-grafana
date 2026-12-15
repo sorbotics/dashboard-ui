@@ -23,4 +23,55 @@ export MYSQL_PASSWORD=${MYSQL_PASSWORD:-$DEFAULT_MYSQL_PASSWORD}
 export INFLUX_HOST=${INFLUX_HOST:-$DEFAULT_INFLUX_HOST}
 export INFLUX_PORT=${INFLUX_PORT:-$DEFAULT_INFLUX_PORT}
 
+# RSA pair for ML-UI embedded-dashboard login: ml-ui signs with the private key.
+JWT_KEY_DIR=${GRAFANA_JWT_KEY_DIR:-/etc/sorba/grafana-jwt}
+JWT_PRIVATE_KEY="$JWT_KEY_DIR/private.pem"
+JWT_PUBLIC_KEY="$JWT_KEY_DIR/public.pem"
+
+ensure_jwt_keys() {
+  command -v openssl >/dev/null || return 1
+  install -d -m 755 "$JWT_KEY_DIR" || return 1
+
+  local tmp_priv tmp_pub
+  if [ ! -s "$JWT_PRIVATE_KEY" ]; then
+    tmp_priv=$(mktemp "$JWT_KEY_DIR/.private.XXXXXX") || return 1
+    tmp_pub=$(mktemp "$JWT_KEY_DIR/.public.XXXXXX") || { rm -f "$tmp_priv"; return 1; }
+    if openssl genrsa -out "$tmp_priv" 2048 2>/dev/null \
+      && openssl rsa -in "$tmp_priv" -pubout -out "$tmp_pub" 2>/dev/null \
+      && chmod 600 "$tmp_priv" && chmod 644 "$tmp_pub" \
+      && mv -f "$tmp_priv" "$JWT_PRIVATE_KEY" && mv -f "$tmp_pub" "$JWT_PUBLIC_KEY"; then
+      return 0
+    fi
+    rm -f "$tmp_priv" "$tmp_pub"
+    return 1
+  fi
+
+  if [ ! -s "$JWT_PUBLIC_KEY" ]; then
+    # Never regenerate an existing private key.
+    tmp_pub=$(mktemp "$JWT_KEY_DIR/.public.XXXXXX") || return 1
+    if openssl rsa -in "$JWT_PRIVATE_KEY" -pubout -out "$tmp_pub" 2>/dev/null \
+      && chmod 644 "$tmp_pub" && mv -f "$tmp_pub" "$JWT_PUBLIC_KEY"; then
+      return 0
+    fi
+    rm -f "$tmp_pub"
+    return 1
+  fi
+}
+
+ensure_jwt_keys || echo "WARN: could not provision Grafana JWT keys in $JWT_KEY_DIR; JWT login disabled"
+
+# Grafana refuses to start when auth.jwt points to a missing key_file.
+if [ -s "$JWT_PUBLIC_KEY" ]; then
+  export GF_AUTH_JWT_ENABLED=true
+  export GF_AUTH_JWT_HEADER_NAME=X-JWT-Assertion
+  export GF_AUTH_JWT_USERNAME_CLAIM=sub
+  export GF_AUTH_JWT_EMAIL_CLAIM=email
+  export GF_AUTH_JWT_KEY_FILE="$JWT_PUBLIC_KEY"
+  export GF_AUTH_JWT_EXPECT_CLAIMS='{"iss": "sorba-ml-ui"}'
+  export GF_AUTH_JWT_URL_LOGIN=true
+  # Users and their roles are provisioned in Grafana by the identity server.
+  export GF_AUTH_JWT_AUTO_SIGN_UP=false
+  export GF_AUTH_JWT_SKIP_ORG_ROLE_SYNC=true
+fi
+
 exec $GRAFANA_HOME/bin/grafana server --homepath=$GRAFANA_HOME --config=$CONF_FILE --packaging=deb cfg:database.type=mysql cfg:paths.provisioning=$PROVISIONING_CFG_DIR cfg:paths.data=$DATA_DIR cfg:paths.logs=$LOG_DIR cfg:paths.plugins=$PLUGINS_DIR cfg:database.host="$MYSQL_HOST:$MYSQL_PORT" cfg:database.user="$MYSQL_USERNAME" cfg:database.password="$MYSQL_PASSWORD"

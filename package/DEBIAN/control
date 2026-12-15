@@ -5,7 +5,7 @@ Vendor: Grafana
 Architecture: amd64
 Maintainer: mfernandez@sorba.ai
 Installed-Size: 243668
-Depends: adduser, libfontconfig1
+Depends: adduser, libfontconfig1, openssl
 Section: default
 Priority: extra
 Homepage: https://github.com/sorbotics/dashboard-ui
