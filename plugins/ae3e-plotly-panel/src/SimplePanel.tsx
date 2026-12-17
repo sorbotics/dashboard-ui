@@ -99,7 +99,10 @@ export const SimplePanel: React.FC<Props> = ({ options, data, height, width, rep
       // ignore — getVariables() can throw in some contexts
     }
     return ctx;
-  }, [replaceVariables, templateSrv]);
+    // `data` is not read here, but it is the only dep that changes when a template
+    // variable changes: replaceVariables and templateSrv keep their identity, so without
+    // it scripts keep seeing the variable values from the first render.
+  }, [replaceVariables, templateSrv, data]);
 
   const config = options.config || defaults.config;
   const baseData = options.data || defaults.data;
