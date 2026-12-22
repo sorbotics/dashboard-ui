@@ -256,9 +256,7 @@ export const StateTimelinePanel = ({
                 <ZoomPlugin config={builder} onZoom={onChangeTimeRange} />
                 <OutsideRangePlugin config={builder} onChangeTimeRange={onChangeTimeRange} />
                 {/* Renders annotation markers*/}
-                {data.annotations && (
-                  <AnnotationsPlugin annotations={data.annotations} config={builder} timeZone={timeZone} />
-                )}
+                <AnnotationsPlugin annotations={data.annotations} config={builder} timeZone={timeZone} />
 
                 {enableAnnotationCreation ? (
                   <AnnotationEditorPlugin data={alignedFrame} timeZone={timeZone} config={builder}>

@@ -1523,13 +1523,13 @@
     "src": "public/build/50.7b1e44d5b9dbbed566be.js.map",
     "integrity": "sha256-7vsDkBmX96tmwJWUiC9tjIDa5ZFuUCIBMxNxQUwUiWU= sha384-hGsvT+GhV4Gl6x2RcQNSDQcsEJyiavqvG2PyMLGq6zTDkHYuF7OJDTdfkVCloRu2 sha512-gkDpF7vmAyDWDpn+/EMl63iinm7n6I3bLXGG/PpTi7tyDll/TozM7bEEotVuO1VKN4L1JMrh+E9czBqKjSc6JQ=="
   },
-  "5017.ee34fdea05a2150da379.js": {
-    "src": "public/build/5017.ee34fdea05a2150da379.js",
-    "integrity": "sha256-XlAZn/CmDaRVSq2C2LjhTHq0S/5w4D9+ngtzHQG+Ibk= sha384-vKXtsZa5KV/mxK0K4uH+D6QbwCATvze6D91GNprfrbRU7Gz/2B32/AScG4B+JbQX sha512-o11oUkV13oAkYHqU9IDA/3/foNdwf/XhwRJ84SVLd1OqG2BKmTodTsVTvoKW7wWc9XzqerNzWdCTwubUSHJXhA=="
+  "5017.5ad806d7a45b4b8c83c7.js": {
+    "src": "public/build/5017.5ad806d7a45b4b8c83c7.js",
+    "integrity": "sha256-qRDToXa0d9cKFRSIuqiRb8KckPTJUWMyDldfg4ux0yU= sha384-Q/6czp2r6xEBr4EMyj+7WJ1PC2HM28cfE8nMWnCD9pvQoum4R05OT/5pSAtGinS9 sha512-MB9w6RMChexinCumC0iVJCCnMUdd9JhyK5moW1kMSZ9iIN9F0sKM6kebRQDbH5lGtn3il1IwOa738ZfloWZgew=="
   },
-  "5017.ee34fdea05a2150da379.js.map": {
-    "src": "public/build/5017.ee34fdea05a2150da379.js.map",
-    "integrity": "sha256-LOiukJkGnvAu0wzRUsWal0hHYJVZMt5IlwsqK3mEsmo= sha384-mqyY/V5q7hjO7cEkf+OG3YhdO2a8XGn6mnTFuMoVLtzd8rZvgLfQQiUFKG3VmB4T sha512-fBV9jAhi4JhXPH8XunewTizkqk/tngtVurgqxNp1oNkCXjA1d+wobfZo3s+BisSSmKcaGY2SxAraQYvlA8f5Kw=="
+  "5017.5ad806d7a45b4b8c83c7.js.map": {
+    "src": "public/build/5017.5ad806d7a45b4b8c83c7.js.map",
+    "integrity": "sha256-AbaGFZMOQSrmXg63BGzHQRCRAYqRJnEKMLQSFCVIv70= sha384-upMJgC+wGjdjgeIFYQvH1nQKZTjpLfEBTUem2wQv/gXti57soh4+pNueFu6W1vbd sha512-h7FI6sx9Z33nHl8EU/seC6ayUMJQWMs9L/fhEcKLjJfY7Yyn45mt1wzBQAHdt3ta3iKBZqUHmcmZ54h8AIG9YA=="
   },
   "5130.4d31108de97088a3b014.js": {
     "src": "public/build/5130.4d31108de97088a3b014.js",
@@ -2475,13 +2475,13 @@
     "src": "public/build/DashboardPage.5e50193556ad6b828f5d.js",
     "integrity": "sha256-bW0lLdDqcIFVNO20FtQGoOvPw8xqHTyTWmYSur+GENg= sha384-OMhsU0zaRrtSG1YK5Q2ByRtXqcZ0ESbs3EQGpZ/RMaJ5VPDVaJj4Ri0C8Xg+kQnM sha512-U37TkSEnbuZKgTZ/qMBpuaHsCtZQxTfQL4eZvDHsjo6lz/aGQVbfQWP2akhWVO/ngxM1r9Re8FOf09OHinhwJA=="
   },
-  "DashboardPageProxy.50ea59bdd205d69e5208.js.map": {
-    "src": "public/build/DashboardPageProxy.50ea59bdd205d69e5208.js.map",
-    "integrity": "sha256-FQlJXfKsYdaKNGUs1sF6B0XFVLz3zBRhJfMDNTTm5Ns= sha384-wF2xHoSAaOlcIhKCbUcm9bcGY0FBqCL9pSxTygl8goe+evnpSzK0j2fMOs32dX0M sha512-XbAqBQnQGJeV4H4e/AgVXzfia9BdnW4XHxK1oAglXwZSdcyeBkceMERXqmj9UpK93jBM4cW1poFFVusRTcax4Q=="
+  "DashboardPageProxy.9a6d60e5cac89c11c71c.js.map": {
+    "src": "public/build/DashboardPageProxy.9a6d60e5cac89c11c71c.js.map",
+    "integrity": "sha256-QItCiGWKo1CgIG7d7l1HWC1W6baMQMY46X5jdKVUbSc= sha384-LRdquzejlUntYN42Uc6++eV5/i80Y45KyxcyVPpmFy/Ea5Z7sd8sa18HO590+U4i sha512-wkKyXfFRExu9wDfcMyNHAT28NztpP5f0luSeC+IgVvI+xu4XX/Cwyi9uuC+B5C1hu/qH1fglB1aYQX7Gxval2Q=="
   },
   "DashboardPageProxy.js": {
-    "src": "public/build/DashboardPageProxy.50ea59bdd205d69e5208.js",
-    "integrity": "sha256-4ZpX4mK9TF9eYEmGAK1eGVHL6h1JTh/YUvWq0S1FHFc= sha384-T7KF89pXKW6OtCN6jLtyaz49+COgwZ/cX3J+ArJcFW7cUAxq1Ppr5YwwZPVEWg9A sha512-HmmN+EDJSjkRop34ziWUs0QErT7tSnDDmV546aF7hfJ8e1265SE4jApz17MdTBa7xdllS5gNdGrh28G2iBuPfw=="
+    "src": "public/build/DashboardPageProxy.9a6d60e5cac89c11c71c.js",
+    "integrity": "sha256-0nrHm/tQKmyDiJO2BkLml1v/z/UMBXD7+OrBR3SqS3w= sha384-EHaxcBDi9Y0ZPe8/AUWy1JiWIx1K+vosTzg0qNis+aoztR85Xs52xPJSnBYxC3IX sha512-jqBmn0iK+D3cXTNsKBWtNnCE4kK3Gni1XwBN+cW71bneA2QKE20iqEYWbZGnj9ux6Nn5NlJs//dzrm+umv+q8A=="
   },
   "DataTrailsPage.aa19ca6750eb3f91ac5d.js.map": {
     "src": "public/build/DataTrailsPage.aa19ca6750eb3f91ac5d.js.map",
@@ -2919,11 +2919,11 @@
     "app": {
       "assets": {
         "js": [
-          "public/build/runtime.4cc9e0036699a8c93fe4.js",
+          "public/build/runtime.40b784bf1f30e2b78a11.js",
           "public/build/6029.0549a3fcb50e73c4b256.js",
           "public/build/5950.30ec6aaa9dcece6c3b3c.js",
           "public/build/6377.45d36c143a694fc45bd3.js",
-          "public/build/5017.ee34fdea05a2150da379.js",
+          "public/build/5017.5ad806d7a45b4b8c83c7.js",
           "public/build/app.b11fde05d43f9632a473.js"
         ]
       }
@@ -2931,7 +2931,7 @@
     "dark": {
       "assets": {
         "js": [
-          "public/build/runtime.4cc9e0036699a8c93fe4.js",
+          "public/build/runtime.40b784bf1f30e2b78a11.js",
           "public/build/dark.7fa24d1908c1c96e6fcc.js"
         ],
         "css": [
@@ -2942,7 +2942,7 @@
     "light": {
       "assets": {
         "js": [
-          "public/build/runtime.4cc9e0036699a8c93fe4.js",
+          "public/build/runtime.40b784bf1f30e2b78a11.js",
           "public/build/light.af65e5ce03b9ed0aa2b1.js"
         ],
         "css": [
@@ -3007,13 +3007,13 @@
     "src": "public/build/heatmapPanel.f6f29a53ed0f682b4404.js",
     "integrity": "sha256-KhhBjlYcQuIirBtzTd2op3pjGpLE/SSce9iquUW8HQQ= sha384-03k3IzUIHLESckvnlPn6xwWMs7OqTPHx51QXM0WTWoUWNxHULQwBQfbE9nh21DYu sha512-7+PdFHIGol9D9E7nIOh6iSZPecznmSidkH5GdfAm5K0tJeejL2GGAcJNp1iL6M46K5Env2tSKD9VrpKiL3ibPA=="
   },
-  "influxdbPlugin.140a7777089f9559c11c.js.map": {
-    "src": "public/build/influxdbPlugin.140a7777089f9559c11c.js.map",
-    "integrity": "sha256-9yP11PlFK8BZCX0Ap7gLpzGOYbM45QQB7EZTNisdJks= sha384-z9dnroTNJfzHdXaVW95YQZOP7kzG9G6oNHxVS9cDt3hCa0E5b1Z7d/fmZrx6O2ll sha512-uJUSZEnxntB5cJNnLOlvF5vfGScBHVUeSRH9apkDIbRxzZiVLSKa3vU4221OvRmynqE740P3sqXVA0DlBD/Mpg=="
+  "influxdbPlugin.6558811004fcf3058a00.js.map": {
+    "src": "public/build/influxdbPlugin.6558811004fcf3058a00.js.map",
+    "integrity": "sha256-iVTbM8fBOVocHMtUxAJFMJZtbPD52RSnSWs+p59Pnac= sha384-GGnijW45ltaCtZRvghYbnkyU17rCjW28Vo8cx/kUH+Is9oeXbZgnW+XqMP6pt194 sha512-mdGV3oNlUH95x3VyIWXaSdICAr9y23+TLHNduaKywsn8mopiFKsRaLVLVweIVixktaqEb2+TxLjscAiKFiur8w=="
   },
   "influxdbPlugin.js": {
-    "src": "public/build/influxdbPlugin.140a7777089f9559c11c.js",
-    "integrity": "sha256-G29cMk/aZk/nIuZBLFTVUBwlfvqFM8WiHlXNW+SQ7yA= sha384-jSFmQiQSb86xOjYnQbci0dtfv3YwImRKs1BS0zDzxNM3wlRT8lsVUmry8UdlF+ZY sha512-hHi1GfiIqqlP9AlvUth6zBkSr5hX71f4KnOgWyOMatYJNC/NiRorHrTe+xOn+REIeWM64vE/wbQb7gamnSW5VA=="
+    "src": "public/build/influxdbPlugin.6558811004fcf3058a00.js",
+    "integrity": "sha256-ay4bzBEdEewfpUUpTAwE50dXafhkjIFElO9h2owg3dI= sha384-960vkYbxjlzoOmv7556lXFVCntvTcgqW8U+KHJTK2i3f+uJPA3JED5xfgU5YDshe sha512-ffau9DdyidjDCbGUjr+W8/Ims7PnjjgG37SWjK60dYHaPYTp7nA8GxGc2/urnrEwj/pkFNDxTCheo4PCq+UeTw=="
   },
   "jaegerPlugin.d254fd4a19ef0cb5b4f5.js.map": {
     "src": "public/build/jaegerPlugin.d254fd4a19ef0cb5b4f5.js.map",
@@ -3131,13 +3131,13 @@
     "src": "public/build/react-monaco-editor.988b1aa5e90b11f9941a.js",
     "integrity": "sha256-lO5Q2GzxDjRfO8UWvWjAwfMDnRBOcbQMVe2cFzbFEpE= sha384-iL5TYXneDCA3Tbm7/NUKo90pWa3nJTdz7zn/D1PQyOEk+99SPv7Zf7Y9PttbCdNF sha512-z1fLXaMvuecVLQfU8Qc/93iGDdZVbJLsowI2DUXCySkCTzu7sOGgByEQkXFrOm9SMe9rWO+ep2NG01orrstArg=="
   },
-  "runtime.4cc9e0036699a8c93fe4.js.map": {
-    "src": "public/build/runtime.4cc9e0036699a8c93fe4.js.map",
-    "integrity": "sha256-pcWM8zCj57gVZGCfVlQWXIkw4jS+QNJhkpU1U0hjzOY= sha384-I+PTeyneTnX8TrcTgHn7YZog5eXsXp6GBIF1xN0boAXzCSOP4r6pgZzUOpY0Bn0w sha512-CZvL5Ij2gFqgXISquPG/yGDshJ389bk8aoiZYNTkuj8ddNM5agfDq0wMvJaetllGhDgDvVWeqVUS/i9yQHYqUg=="
+  "runtime.40b784bf1f30e2b78a11.js.map": {
+    "src": "public/build/runtime.40b784bf1f30e2b78a11.js.map",
+    "integrity": "sha256-LngdekpKFLJTp09GcPz5LfP6Vh/UAR7fZVv/a2sjHIM= sha384-AgzOjCBgCdQbp2WVicKXb+Xa2l6nal3k8L5uLO1qI2wSldBKvrdzcX7QdnoIHj7M sha512-ZzlziY5AKTaUUUF0TNIBYVFVMmP40LMzmrJxFBk3AK03e7dIGkITM0LBvHCJ/CmZ5WO9oLyfcbHUGc9cI2WLNA=="
   },
   "runtime.js": {
-    "src": "public/build/runtime.4cc9e0036699a8c93fe4.js",
-    "integrity": "sha256-4tHgvq4c+Sk5pG5lE3KmVgZvS+JUNH0H5AAx4kzYUM4= sha384-p1mLfRMshv2ryc1PbSL/J0ujaTWWGhr7FSw4Yh2Ed1L4dK8d5y9YhFmEMQwK0Jxi sha512-NsvLgvChzF9w4lI8T6ylpASBn+2Gt1za+RMM5r3YzCentV06NC1Q03G5mUnZDPrG8b9ThM4Bad5nKhnYx/6Wlg=="
+    "src": "public/build/runtime.40b784bf1f30e2b78a11.js",
+    "integrity": "sha256-DmsSiizLdlJ4jgm1TrMIdMatQHSIeHGs3gY6LCgPfsk= sha384-ikh8M/SlKJoRgQ3kVxfoJfYgv3FgB1DZKjFYgCbGecVhfAPzXJon1HDrAq9h66JW sha512-d21Lys/nH3FrZmeBi/5jgzGLxCk6WMb72F9+RQL426SFc812X7avlYFLtkv7BBEdhbQ3J8tdclg5m+zMLSI1GQ=="
   },
   "static/img/AI_Logo_color.svg": {
     "src": "public/build/static/img/AI_Logo_color.1dc03fee.svg",

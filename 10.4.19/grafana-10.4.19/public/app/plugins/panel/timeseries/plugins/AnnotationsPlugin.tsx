@@ -9,13 +9,19 @@ import { AnnotationsDataFrameViewDTO } from './types';
 
 interface AnnotationsPluginProps {
   config: UPlotConfigBuilder;
-  annotations: DataFrame[];
+  annotations?: DataFrame[];
   timeZone: TimeZone;
   disableCanvasRendering?: boolean;
 }
 
+const NO_ANNOTATIONS: DataFrame[] = [];
+
+/**
+ * Always mount this with the plot, even while there are no annotations: mounted later, it misses the plot's init hook
+ * and never renders.
+ */
 export const AnnotationsPlugin = ({
-  annotations,
+  annotations = NO_ANNOTATIONS,
   timeZone,
   config,
   disableCanvasRendering = false,
@@ -34,6 +40,9 @@ export const AnnotationsPlugin = ({
     }
 
     annotationsRef.current = views;
+
+    // The plot may have drawn before these annotations arrived. Series paths are unchanged, so don't rebuild them.
+    plotInstance.current?.redraw(false);
 
     return () => {
       // clear on unmount

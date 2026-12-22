@@ -283,14 +283,12 @@ export const StatusHistoryPanel = ({
                 <ZoomPlugin config={builder} onZoom={onChangeTimeRange} />
                 {renderTooltip(alignedFrame)}
                 <OutsideRangePlugin config={builder} onChangeTimeRange={onChangeTimeRange} />
-                {data.annotations && (
-                  <AnnotationsPlugin
-                    annotations={data.annotations}
-                    config={builder}
-                    timeZone={timeZone}
-                    disableCanvasRendering={true}
-                  />
-                )}
+                <AnnotationsPlugin
+                  annotations={data.annotations}
+                  config={builder}
+                  timeZone={timeZone}
+                  disableCanvasRendering={true}
+                />
               </>
             )}
           </>

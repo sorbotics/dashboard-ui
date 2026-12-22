@@ -175,9 +175,7 @@ export const TimeSeriesPanel = ({
                 setNewRange={setNewAnnotationRange}
               />
             ) : (
-              data.annotations && (
-                <AnnotationsPlugin annotations={data.annotations} config={uplotConfig} timeZone={timeZone} />
-              )
+              <AnnotationsPlugin annotations={data.annotations} config={uplotConfig} timeZone={timeZone} />
             )}
 
             {/*Enables annotations creation*/}
