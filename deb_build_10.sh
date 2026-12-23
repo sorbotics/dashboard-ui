@@ -170,6 +170,10 @@ cp "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/custom.ini" "${GRAFANA_HOME}/conf/cust
 # tarball's copy because postinst never overwrites an existing grafana.ini.
 cp "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/defaults.ini" "${GRAFANA_HOME}/conf/defaults.ini"
 
+# Run once by start-grafana in Docker. Copy of sorba-upgrade's prod10_8_update_dashboards.sh.
+mkdir -p "${GRAFANA_HOME}/upgrade"
+cp "${CI_PROJECT_DIR}/${GRAFANA_VERSION}/upgrade/update_dashboards.sh" "${GRAFANA_HOME}/upgrade/"
+
 if [ -f "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/provisioning/datasources/influx_data.yaml" ]; then
   mkdir -p "${GRAFANA_HOME}/conf/provisioning/datasources"
   cp "${CI_PROJECT_DIR}/${GRAFANA_SRC}/conf/provisioning/datasources/influx_data.yaml" \
