@@ -57,8 +57,10 @@ const migrateLegacyAnnotation = (json: LegacyAnnotation) => {
 export const prepareAnnotation: AnnotationSupport<InfluxQuery, AnnotationQuery<InfluxQuery>>['prepareAnnotation'] = (
   json
 ) => {
-  // make sure that any additional target fields are migrated
-  json.target = json.target && !json.target?.query ? migrateLegacyAnnotation(json) : json.target;
+  // Legacy annotations can have a query and no target at all; without a target they never run.
+  if ((json.target || json.query) && !json.target?.query) {
+    json.target = migrateLegacyAnnotation(json);
+  }
 
   return json;
 };

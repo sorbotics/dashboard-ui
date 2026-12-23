@@ -15,9 +15,9 @@
     "src": "public/build/6182.0d50a9cb388deb736875.js",
     "integrity": "sha384-6VOakbSGoGuZAjh0BtpE6mYx14PAb5TaLvBYfHuHPa47Aaa0hROdlzyzjzqcA0Wz sha512-w5uFLWrDG8HoJlf+MXdIoDTTNXlRBnftaH0EndwVVZSvI3TFWFmdBdNz3uypyme45NSJ+pca3o4xgOfxGXi5MQ=="
   },
-  "7457.7f0dcc175cde2618719d.js": {
-    "src": "public/build/7457.7f0dcc175cde2618719d.js",
-    "integrity": "sha384-/T3jCiwU8eJUu+SAmlhfYyAZ9+vkmpuvf/DFWLhPoVzomdemlloMw83Y0eOYkbcA sha512-0ItD2NoU/ABQg1/nvuaJnQX8OoSZ2nAVxBLuN0epmGtdbgzyginoN+RVJ8eM0IwQNE+uSSq4vhzy2pd6LKXBTg=="
+  "7457.877712b949243df0a31e.js": {
+    "src": "public/build/7457.877712b949243df0a31e.js",
+    "integrity": "sha384-E1CW+lvaDEkmm3TQykN7b3F5+/bRtdTWP6sNQEZdL8QtlOs8RwCe3meoGFzkLeeG sha512-3N1cRXbzm+vN/UEW0wVFhHB9+6tXaI1ZcTeAnuvyiySpsBXccefXnVClKhxVabrxq5ARgd6p3Qk9Pf7RMtZvqw=="
   },
   "9363.1fc9e96243a25ec0ac37.js": {
     "src": "public/build/9363.1fc9e96243a25ec0ac37.js",
@@ -48,8 +48,8 @@
     "integrity": "sha384-k1X5MqgfSb4c4L2gpxSFBxlaHpLahv2G/67eMIeWWYYHHdb8osiW+GAH5XE8RD77 sha512-30zdWV5yaRDXkxNH9BBqgx2RE1DvWMVvp7pGoXX40GqityHdOUVuk7mUqWAHMf6gpRzTb777LfInY5hnbYtlAQ=="
   },
   "runtime.js": {
-    "src": "public/build/runtime.16aec43274a76690f842.js",
-    "integrity": "sha384-ky9822GOF+1xyUVywcScUas6HgSniqL1d2q1dKRqjvjVOs2mZqRjhxMwq3Ug+MAg sha512-VwKFvllBy95kvMVKn8wsi3ruC7TPue6qfKumkTi3b8wg71Tl2I7vdl54r8zTeLV79kG357/lhQL4sAVGoDFTZQ=="
+    "src": "public/build/runtime.16980fc69738e6295544.js",
+    "integrity": "sha384-9WxmoD21A9LxP6R/zkHS/pCPPpufxdmfZ78y1JlK3dCT6K8Y/59xIMGIJsrjwJBW sha512-8qd+ywPg9c47Hf/H1CL0Imct2a/2vHKVl0S1zeSkqV2IQpLCg427C+sB4Rc+i39PAMxSfJ8YawG6S6bcha/CkA=="
   },
   "swagger.css": {
     "src": "public/build/grafana.swagger.1e30a363d4bd7a2f1229.css",
@@ -63,12 +63,12 @@
     "app": {
       "assets": {
         "js": [
-          "public/build/runtime.16aec43274a76690f842.js",
+          "public/build/runtime.16980fc69738e6295544.js",
           "public/build/6029.ced17922ce65e4fd1ef9.js",
           "public/build/1791.d2121f46d19723228ede.js",
           "public/build/522.a873f5ffb9131403c2e7.js",
           "public/build/6182.0d50a9cb388deb736875.js",
-          "public/build/7457.7f0dcc175cde2618719d.js",
+          "public/build/7457.877712b949243df0a31e.js",
           "public/build/app.dd7ca35b9026d411351c.js"
         ],
         "css": [
@@ -79,7 +79,7 @@
     "swagger": {
       "assets": {
         "js": [
-          "public/build/runtime.16aec43274a76690f842.js",
+          "public/build/runtime.16980fc69738e6295544.js",
           "public/build/6029.ced17922ce65e4fd1ef9.js",
           "public/build/1791.d2121f46d19723228ede.js",
           "public/build/9363.1fc9e96243a25ec0ac37.js",
@@ -94,7 +94,7 @@
     "dark": {
       "assets": {
         "js": [
-          "public/build/runtime.16aec43274a76690f842.js",
+          "public/build/runtime.16980fc69738e6295544.js",
           "public/build/dark.8606c52556ad6e73d34c.js"
         ],
         "css": [
@@ -105,7 +105,7 @@
     "light": {
       "assets": {
         "js": [
-          "public/build/runtime.16aec43274a76690f842.js",
+          "public/build/runtime.16980fc69738e6295544.js",
           "public/build/light.b24f789983b0ee2b9094.js"
         ],
         "css": [

@@ -15,9 +15,9 @@
     "src": "public/build/6182-react19.e6086359e1370da46b40.js",
     "integrity": "sha384-FHZf2y2KAX6eLegMXOCnZXvcEcUy07wTDwsYHnfXlP/f5OkeA+3L9JyjG2WQNrnc sha512-hlrA7a1hixJfZwuG+2xRyq4to72xJJ9MAsZOfyEDNTOdxX6CmysDVOdJOjFiRuScgptNyp1Yp/WZTj6/hDmh8w=="
   },
-  "7457-react19.28a9b1ee809bf320e386.js": {
-    "src": "public/build/7457-react19.28a9b1ee809bf320e386.js",
-    "integrity": "sha384-Nq6wnEJ+LROWNotR90b8t9MPkykr4DL6srBmYq+Zaw22jcZdcNN8z4YTEtzGJePB sha512-OrfAhTPyOwrcq9dMj+WYdzp9Te5q9Huv9JvgO2mKKFM9zTkPETmCNyv/5MIjZat3cMM0wZAB97AZGWrQXcAnkw=="
+  "7457-react19.a2d48fa2a9e163517e46.js": {
+    "src": "public/build/7457-react19.a2d48fa2a9e163517e46.js",
+    "integrity": "sha384-D6qG5XQ2QifHu+EQiKgW9+wWZTAlcd1utohqvgZWNkmFkkVT6JRJg8IK/eD7jIKw sha512-CXG8sVe8CpE1dyA4KritVDjka4qNP7A9ZxMGNclCGHAGmW5mbZ62Z7ckfjFwWfa2td6Lh5KOoFoZmocYGEZXxQ=="
   },
   "9363-react19.19f5da513ad68cc8e357.js": {
     "src": "public/build/9363-react19.19f5da513ad68cc8e357.js",
@@ -48,8 +48,8 @@
     "integrity": "sha384-k1X5MqgfSb4c4L2gpxSFBxlaHpLahv2G/67eMIeWWYYHHdb8osiW+GAH5XE8RD77 sha512-30zdWV5yaRDXkxNH9BBqgx2RE1DvWMVvp7pGoXX40GqityHdOUVuk7mUqWAHMf6gpRzTb777LfInY5hnbYtlAQ=="
   },
   "runtime.js": {
-    "src": "public/build/runtime-react19.1bc3c15c88d3b757f23f.js",
-    "integrity": "sha384-ygsFL+SY9sTspa451sVo0G6VVPhcbAeBr2BAcGu7QIJLQqwB/swhui+VSWhtJyZ2 sha512-4qA2OKPb725YD58JQIzBzzgTW1nWT7QGXpgb9pOSb54adEkBuf27qyRsRPJmKRO5iEVCOtTs3PpxGdQymP4r6g=="
+    "src": "public/build/runtime-react19.1a307bd14bd000805b10.js",
+    "integrity": "sha384-buFddJc6MvvpoPI6DexmLKfIvXBPlUc8DJrHSwJ3DPhpwQE3t0rJfSfE6VpuM52Y sha512-OLr6gNo7Lchu57ijojlYovQnh9peA0dEZer92pcvZouP+9nbzcLs8lgW1Om1zLVEti2qo/eiTw0m/uz25TMyTg=="
   },
   "swagger.css": {
     "src": "public/build/grafana.swagger-react19.1e30a363d4bd7a2f1229.css",
@@ -63,12 +63,12 @@
     "app": {
       "assets": {
         "js": [
-          "public/build/runtime-react19.1bc3c15c88d3b757f23f.js",
+          "public/build/runtime-react19.1a307bd14bd000805b10.js",
           "public/build/6029-react19.bd349141416938549393.js",
           "public/build/3329-react19.6b2db7bedd2ee2e88dc5.js",
           "public/build/522-react19.50dbcd5b16da22d5be9e.js",
           "public/build/6182-react19.e6086359e1370da46b40.js",
-          "public/build/7457-react19.28a9b1ee809bf320e386.js",
+          "public/build/7457-react19.a2d48fa2a9e163517e46.js",
           "public/build/app-react19.1846e8c96d08c32d1310.js"
         ],
         "css": [
@@ -79,7 +79,7 @@
     "swagger": {
       "assets": {
         "js": [
-          "public/build/runtime-react19.1bc3c15c88d3b757f23f.js",
+          "public/build/runtime-react19.1a307bd14bd000805b10.js",
           "public/build/6029-react19.bd349141416938549393.js",
           "public/build/3329-react19.6b2db7bedd2ee2e88dc5.js",
           "public/build/9363-react19.19f5da513ad68cc8e357.js",
@@ -94,7 +94,7 @@
     "dark": {
       "assets": {
         "js": [
-          "public/build/runtime-react19.1bc3c15c88d3b757f23f.js",
+          "public/build/runtime-react19.1a307bd14bd000805b10.js",
           "public/build/dark-react19.8606c52556ad6e73d34c.js"
         ],
         "css": [
@@ -105,7 +105,7 @@
     "light": {
       "assets": {
         "js": [
-          "public/build/runtime-react19.1bc3c15c88d3b757f23f.js",
+          "public/build/runtime-react19.1a307bd14bd000805b10.js",
           "public/build/light-react19.b24f789983b0ee2b9094.js"
         ],
         "css": [
